@@ -1,6 +1,6 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-// import 'demo_seeder.dart'; // à décommenter à l'étape D
+import 'demo_seeder.dart'; // à décommenter à l'étape D
 
 class DbHelper {
   DbHelper._(); // constructeur privé : on ne crée pas d'objet depuis l'extérieur
@@ -51,7 +51,7 @@ class DbHelper {
             FOREIGN KEY (stop_id) REFERENCES bus_stops(id) ON DELETE CASCADE
           )''');
 
-        // await DemoSeeder.seed(db); // à décommenter à l'étape D
+         await DemoSeeder.seed(db); // à décommenter à l'étape D
       },
     );
   }
