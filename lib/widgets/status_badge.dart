@@ -21,6 +21,18 @@ Color statusColor(String status) {
   }
 }
 
+// 1 -> Faible, 2 -> Moyenne, 3 -> Élevée
+String crowdLabel(int level) {
+  switch (level) {
+    case 1:
+      return 'Faible';
+    case 2:
+      return 'Moyenne';
+    default:
+      return 'Élevée';
+  }
+}
+
 class StatusBadge extends StatelessWidget {
   final String status;
   const StatusBadge({super.key, required this.status});

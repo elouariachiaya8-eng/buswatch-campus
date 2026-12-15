@@ -1,4 +1,3 @@
-
 import '../models/bus_stop.dart';
 import '../models/report.dart';
 
@@ -9,7 +8,7 @@ enum StopState { passed, current, upcoming, unknown }
 class StopEta {
   final BusStop stop;
   final StopState state;
-  final DateTime? time; // heure où le bus a été vu, ou ETA
+  final DateTime? time; // heure de passage (arrêt passé), heure du signalement ou ETA
 
   const StopEta(this.stop, this.state, this.time);
 }
@@ -41,8 +40,15 @@ class EtaCalculator {
 
     for (var i = 0; i < stops.length; i++) {
       if (i < idx) {
-        // Arrêts avant le bus : déjà passés
-        result.add(StopEta(stops[i], StopState.passed, null));
+        // Arrêts avant le bus : déjà passés.
+        // Heure de passage estimée = heure du signalement
+        //   - minutes entre cet arrêt et l'arrêt signalé.
+        var back = 0;
+        for (var j = i + 1; j <= idx; j++) {
+          back += stops[j].minsFromPrev;
+        }
+        result.add(StopEta(stops[i], StopState.passed,
+            report.createdAt.subtract(Duration(minutes: back))));
       } else if (i == idx) {
         // Arrêt où le bus a été vu
         result.add(StopEta(stops[i], StopState.current, report.createdAt));
